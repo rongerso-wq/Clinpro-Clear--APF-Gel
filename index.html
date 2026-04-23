@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solventum | Clinpro Clear מול ג'לים מסורתיים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-primary: #01332B;
+      --bg-card: #01422F;
+      --bg-card-hover: #015438;
+      --bg-inner: #012A24;
+      --bg-warm: #2A1A1A;
+      --accent: #05DD4D;
+      --accent-dim: rgba(5,221,77,.15);
+      --accent-mid: rgba(5,221,77,.35);
+      --text-primary: #fff;
+      --text-secondary: #A8C4BB;
+      --text-muted: #6A9B8A;
+      --border: rgba(5,221,77,.18);
+      --border-subtle: rgba(255,255,255,.07);
+      --danger: #FF5B5B;
+      --warning: #FFB800;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow: 0 4px 24px rgba(0,0,0,.35);
+      --shadow-card: 0 8px 32px rgba(0,0,0,.4);
+    }
+    html, body {
+      font-family: 'Heebo', 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .navbar {
+      background: var(--bg-inner);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+      color: #fff;
+    }
+    .brand-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-subtitle {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Slide Frame */
+    .slide {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 36px 28px 48px;
+    }
+
+    /* Header */
+    .slide-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      padding: 6px 16px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-mid);
+      border-radius: 40px;
+    }
+    .slide-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .slide-title .accent { color: var(--accent); }
+    .slide-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* Comparison Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card.hero {
+      border: 1px solid var(--accent-mid);
+      background: linear-gradient(160deg, var(--bg-card) 0%, #014838 100%);
+    }
+    .product-card.hero::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #0AF55F);
+    }
+    .product-card.legacy {
+      background: linear-gradient(160deg, var(--bg-card) 0%, #2A1F1A 100%);
+      border-color: rgba(255,184,0,.2);
+    }
+    .product-card.legacy::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, rgba(255,184,0,.5), rgba(255,91,91,.4));
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .brand-chip {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .chip-hero { color: var(--accent); }
+    .chip-legacy { color: var(--warning); }
+
+    .product-name {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 4px;
+    }
+    .product-name .tm {
+      font-size: 14px;
+      vertical-align: super;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-right: 2px;
+    }
+    .product-tagline {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    /* Big stat row */
+    .key-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .metric {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+    .metric-value {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .hero .metric-value { color: var(--accent); }
+    .legacy .metric-value { color: var(--warning); }
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Feature list */
+    .features {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .features li:last-child { border-bottom: none; }
+    .features .icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+    .icon-ok {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+    .icon-bad {
+      background: rgba(255,91,91,.15);
+      color: var(--danger);
+    }
+    .features b {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .features span {
+      color: var(--text-secondary);
+    }
+
+    /* Indications block */
+    .indications {
+      background: var(--bg-inner);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border-right: 3px solid var(--accent);
+      margin-top: auto;
+    }
+    .legacy .indications {
+      border-right-color: var(--warning);
+    }
+    .indications-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .indication-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .indication-tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-radius: 20px;
+      border: 1px solid var(--accent-mid);
+    }
+    .indication-tag.primary {
+      background: var(--accent);
+      color: #01332B;
+      font-weight: 800;
+      padding: 7px 14px;
+      font-size: 13px;
+      box-shadow: 0 0 16px rgba(5,221,77,.4);
+      border-color: var(--accent);
+    }
+    .legacy .indication-tag {
+      background: rgba(255,184,0,.12);
+      color: var(--warning);
+      border-color: rgba(255,184,0,.3);
+    }
+    .hero-claim {
+      background: linear-gradient(90deg, var(--accent-dim), transparent);
+      border-right: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .hero-claim b { color: var(--accent); }
+
+    /* Product Image Section */
+    .product-image {
+      width: 100%;
+      height: 140px;
+      background: var(--bg-inner);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 48px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: calc(var(--radius-md) - 2px);
+    }
+    .product-image.placeholder::after {
+      content: attr(data-text);
+      position: absolute;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      bottom: 6px;
+      right: 6px;
+    }
+
+    /* Delivery Method Icon */
+    .delivery-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .delivery-badge svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .legacy .delivery-badge {
+      background: rgba(255,184,0,.12);
+      color: var(--warning);
+    }
+
+    /* Bottom audience section */
+    .audience-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .audience-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .audience-card {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      text-align: center;
+      transition: all .2s;
+    }
+    .audience-card:hover {
+      border-color: var(--accent-mid);
+      background: var(--bg-card-hover);
+    }
+    .audience-icon {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .audience-role {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .audience-msg {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .slide-footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 860px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .audience-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <span class="brand-dot"></span>
+    <span class="brand-name">Solventum</span>
+    <span class="nav-subtitle">טיפול פלואוריד • מצגת מכירות</span>
+  </nav>
+
+  <section class="slide">
+    <!-- Header -->
+    <div class="slide-header">
+      <span class="eyebrow">הסטנדרט החדש לפלואוריד</span>
+      <h1 class="slide-title">
+        Clinpro<span class="tm" style="font-size:.6em;vertical-align:super">™</span> <span class="accent">Clear</span>
+        &nbsp;מול ג'לים מסורתיים
+      </h1>
+      <p class="slide-subtitle">השוואה מהירה • יתרונות קליניים • התוויות לכל מוצר</p>
+    </div>
+
+    <!-- Comparison Grid -->
+    <div class="compare-grid">
+
+      <!-- CLINPRO CLEAR (HERO) -->
+      <div class="product-card hero">
+        <div class="card-header">
+          <span class="brand-chip chip-hero">● מומלץ • חדש</span>
+          <span class="brand-chip">3M™ Solventum</span>
+        </div>
+
+        <!-- Product Image -->
+        <div class="product-image placeholder" data-text="הוסף תמונת מוצר">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'%3E%3Crect fill='%23012A24' width='200' height='140'/%3E%3Ctext x='50%25' y='50%25' font-size='48' fill='%236A9B8A' text-anchor='middle' dy='.3em' font-family='Arial'%3EL-Pop%3C/text%3E%3C/svg%3E" alt="Clinpro Clear L-Pop">
+        </div>
+
+        <div class="delivery-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 2l14 10-14 10V2z"></path>
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          </svg>
+          מריחה במברשת (Swipe-On)
+        </div>
+
+        <h2 class="product-name">Clinpro<span class="tm">™</span> Clear</h2>
+        <p class="product-tagline">פלואוריד במריחה (Swipe-On) • שחרור מיידי • pH ניטרלי</p>
+
+        <!-- Sensitivity Hero Badge -->
+        <div style="background: linear-gradient(90deg, rgba(5,221,77,.2), transparent); border-right: 3px solid var(--accent); padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 24px;">🦷⚡</span>
+          <div style="font-size: 13px;"><b style="color: var(--accent);">טיפול ברגישות דנטין</b><br/><span style="color: var(--text-secondary); font-size: 11px;">ההתוויה המאושרת ע״י FDA</span></div>
+        </div>
+
+        <div class="key-metrics">
+          <div class="metric">
+            <div class="metric-value">15 דק'</div>
+            <div class="metric-label">זמן מגע מינימלי</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">9,500<span style="font-size:.5em"> PPM</span></div>
+            <div class="metric-label">2.1% NaF • +Ca +PO₄</div>
+          </div>
+        </div>
+
+        <div class="hero-claim">
+          <b>★ ההתוויה המאושרת ע"י FDA:</b> טיפול בשיניים רגישות (Dentin Hypersensitivity) — 510(k) K231338
+        </div>
+
+        <ul class="features">
+          <li>
+            <span class="icon icon-ok">✓</span>
+            <div><b>מריחה במברשת (Swipe-On)</b> <span>— ללא מגשים, ללא שאיבה</span></div>
+          </li>
+          <li>
+            <span class="icon icon-ok">✓</span>
+            <div><b>בטוח לקומפוזיט וחרסינה</b> <span>— pH ניטרלי, ללא צריבה</span></div>
+          </li>
+          <li>
+            <span class="icon icon-ok">✓</span>
+            <div><b>אריזת L-Pop יחידנית</b> <span>— מינון מדויק, ללא ערבוב</span></div>
+          </li>
+          <li>
+            <span class="icon icon-ok">✓</span>
+            <div><b>מועשר בסידן ופוספט</b> <span>— שחרור מיידי של יוני פלואור</span></div>
+          </li>
+        </ul>
+
+        <div class="indications">
+          <div class="indications-title">התוויות • למי מתאים?</div>
+          <div class="indication-list">
+            <span class="indication-tag primary">⚡ רגישות דנטין</span>
+            <span class="indication-tag">👶 מבקיעת שן ראשונה</span>
+            <span class="indication-tag">🦷 אורתודנטיה</span>
+            <span class="indication-tag">✨ קומפוזיט/חרסינה</span>
+            <span class="indication-tag">💧 קסרוסטומיה</span>
+            <span class="indication-tag">🌳 עששת שורש</span>
+            <span class="indication-tag">🛡️ מניעת עששת</span>
+          </div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:10px;line-height:1.4">
+            * על פי המלצת AAPD לוורניש פלואוריד ברפואת שיניים לילדים.
+          </div>
+        </div>
+      </div>
+
+      <!-- TRADITIONAL GELS (LEGACY) -->
+      <div class="product-card legacy">
+        <div class="card-header">
+          <span class="brand-chip chip-legacy">⚠ דור קודם</span>
+          <span class="brand-chip">APF / NaF</span>
+        </div>
+
+        <!-- Product Image -->
+        <div class="product-image placeholder" data-text="הוסף תמונת מוצר">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'%3E%3Crect fill='%23012A24' width='200' height='140'/%3E%3Ctext x='50%25' y='50%25' font-size='42' fill='%236A9B8A' text-anchor='middle' dy='.3em' font-family='Arial'%3EGel Tray%3C/text%3E%3C/svg%3E" alt="Traditional Gel Tray">
+        </div>
+
+        <div class="delivery-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="6" width="16" height="12" rx="2"></rect>
+            <path d="M9 9h6M9 13h6"></path>
+          </svg>
+          מגש (Tray) • 4 דקות
+        </div>
+
+        <h2 class="product-name">ג'לים מסורתיים</h2>
+        <p class="product-tagline">APF 1.23% / NaF 2.0% • מגשים • ממטריקס Thixotropic</p>
+
+        <div class="key-metrics">
+          <div class="metric">
+            <div class="metric-value">30 דק'</div>
+            <div class="metric-label">אין אכילה/שתייה/שטיפה</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">pH 3.5</div>
+            <div class="metric-label">חומצי • APF</div>
+          </div>
+        </div>
+
+        <ul class="features">
+          <li>
+            <span class="icon icon-bad">✕</span>
+            <div><b>מגשי פלסטיק (4 דק')</b> <span>— דורש שאיבה, לא נוח</span></div>
+          </li>
+          <li>
+            <span class="icon icon-bad">✕</span>
+            <div><b>עלול לעמעם חרסינה/קומפוזיט</b> <span>— APF חומצי (אזהרה רשמית ב-IFU)</span></div>
+          </li>
+          <li>
+            <span class="icon icon-bad">✕</span>
+            <div><b>לא מאושר מתחת לגיל 3</b> <span>— סיכון לבליעה, כתמים קבועים</span></div>
+          </li>
+          <li>
+            <span class="icon icon-bad">✕</span>
+            <div><b>מקסימום 4 טיפולים בשנה</b> <span>— הגבלה רשמית ב-IFU</span></div>
+          </li>
+        </ul>
+
+        <div class="indications">
+          <div class="indications-title">התוויה רשמית (FDA / IFU)</div>
+          <div class="indication-list">
+            <span class="indication-tag">🦷 מניעת עששת בלבד</span>
+            <span class="indication-tag">⚠️ גיל 3+ בלבד (APF)</span>
+            <span class="indication-tag">✨ NaF 2% — ניטרלי</span>
+            <span class="indication-tag">📅 עד 4/שנה</span>
+          </div>
+          <div style="font-size:11px;color:#FFB800;margin-top:12px;line-height:1.5;font-weight:600">
+            ⚡ אין התוויה לרגישות (ייחוד של Clinpro Clear)
+          </div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:6px;line-height:1.4">
+            מקור: Nupro IFU / DailyMed
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audience Section -->
+    <div class="audience-section">
+      <div class="audience-title">— מסר מכירה לפי קהל יעד —</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="audience-icon">🎯</div>
+          <div class="audience-role">נציגי מכירות</div>
+          <div class="audience-msg">
+            חצי מזמן הטיפול. <br/>
+            בטוח לכל שיקום. <br/>
+            <b>סיפור מכירה קצר וברור.</b>
+          </div>
+        </div>
+        <div class="audience-card">
+          <div class="audience-icon">📦</div>
+          <div class="audience-role">מפיצים</div>
+          <div class="audience-msg">
+            אריזת L-Pop יחידנית. <br/>
+            ללא ציוד נלווה. <br/>
+            <b>שוליים גבוהים, מלאי קומפקטי.</b>
+          </div>
+        </div>
+        <div class="audience-card">
+          <div class="audience-icon">🦷</div>
+          <div class="audience-role">רופאים ומרפאות</div>
+          <div class="audience-msg">
+            מטופלים מרוצים יותר. <br/>
+            תוצאה קלינית עדיפה. <br/>
+            <b>פחות סיכונים, יותר מטופלים ביום.</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      Solventum™ • Clinpro™ Clear Fluoride Treatment
+    </div>
+  </section>
+</body>
+</html>
